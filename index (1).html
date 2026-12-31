@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия «Искра» — инди-игра о свете и городе</title>
+<meta name="description" content="Инди-студия «Искра»: игра о фонаре, городе, который помнит, и клинке, который учится.">
+<style>
+  :root{
+    --bg:#0d0f16; --bg2:#12141c; --panel:#171a24; --line:#262a38;
+    --gold:#e8a33d; --gold-dim:#c98a2e; --text:#e8e6df; --muted:#9a97a8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:"PT Sans",Arial,sans-serif; font-size:17px; line-height:1.6;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* ── Шапка ── */
+  header{
+    position:sticky;top:0;z-index:10;
+    background:rgba(13,15,22,.92);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;font-size:15px}
+  nav ul{display:flex;gap:6px;list-style:none}
+  nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:6px;font-size:15px;transition:color .2s,background .2s}
+  nav a:hover{color:var(--text);background:var(--panel)}
+  nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  @media(max-width:640px){nav ul{gap:0}nav a{padding:8px 7px;font-size:14px}}
+
+  /* ── Герой ── */
+  .hero{
+    padding:96px 0 72px;text-align:left;
+    background:
+      radial-gradient(600px 300px at 15% 0%, rgba(232,163,61,.10), transparent 70%),
+      linear-gradient(180deg,var(--bg2),var(--bg));
+    border-bottom:1px solid var(--line);
+  }
+  .hero .kicker{color:var(--gold);text-transform:uppercase;letter-spacing:.2em;font-size:13px;font-weight:700}
+  .hero h1{font-size:clamp(34px,6vw,54px);line-height:1.15;margin:14px 0 18px;letter-spacing:.01em}
+  .hero p{max-width:620px;color:var(--muted);font-size:19px}
+  .hero .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+
+  /* ── Кнопки ── */
+  .btn{
+    display:inline-block;padding:13px 30px;border-radius:8px;text-decoration:none;
+    font-weight:700;font-size:16px;border:1px solid transparent;cursor:pointer;
+    transition:transform .15s,background .2s,color .2s,border-color .2s;
+  }
+  .btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .btn-solid{background:var(--gold);color:#12141c}
+  .btn-solid:hover{background:var(--gold-dim);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--gold);border-color:var(--gold)}
+  .btn-ghost:hover{background:rgba(232,163,61,.1);transform:translateY(-2px)}
+
+  /* ── Секции ── */
+  section{padding:72px 0}
+  section + section{border-top:1px solid var(--line)}
+  h2{
+    color:var(--gold);text-transform:uppercase;letter-spacing:.12em;
+    font-size:clamp(24px,4vw,32px);margin-bottom:10px;
+  }
+  .sub{color:var(--muted);margin-bottom:36px;max-width:640px}
+
+  /* ── Карточки механик ── */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:860px){.cards{grid-template-columns:1fr}}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:26px 24px;transition:transform .2s,border-color .2s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(232,163,61,.45)}
+  .card .icon{color:var(--gold);margin-bottom:16px}
+  .card h3{font-size:19px;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:15.5px}
+
+  /* ── Скриншоты ── */
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:860px){.shots{grid-template-columns:1fr}}
+  .shot{
+    aspect-ratio:16/10;border:1px solid var(--line);border-radius:12px;
+    background:linear-gradient(135deg,#17101a 0%,#1b1626 55%,#241a18 100%);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    color:var(--muted);font-size:15px;padding:16px;position:relative;overflow:hidden;
+  }
+  .shot::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(120deg,transparent 42%,rgba(232,163,61,.07) 50%,transparent 58%)}
+  .shot b{display:block;color:var(--text);font-weight:400}
+
+  /* ── Команда ── */
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:860px){.team{grid-template-columns:1fr}}
+  .member{text-align:center;padding:28px 18px;background:var(--panel);
+    border:1px solid var(--line);border-radius:12px;transition:border-color .2s}
+  .member:hover{border-color:rgba(232,163,61,.45)}
+  .avatar{
+    width:88px;height:88px;border-radius:50%;margin:0 auto 16px;
+    display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 35% 30%,#2a2438,#171a24);
+    border:1px solid var(--line);color:var(--gold);font-size:26px;font-weight:700;
+  }
+  .member .role{color:var(--muted);font-size:15px}
+
+  /* ── Пресс-кит ── */
+  .press{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* ── Демо / контакты ── */
+  #demo{
+    background:linear-gradient(180deg,var(--bg),var(--bg2));
+    text-align:left;
+  }
+  #demo .actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:26px}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  /* ── Появление блоков ── */
+  .reveal{opacity:1;transform:none}
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .js .reveal.on{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .js .reveal{opacity:1;transform:none;transition:none}
+    .btn,.card{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Студия «Искра»</a>
+    <nav>
+      <ul>
+        <li><a href="#about">Об игре</a></li>
+        <li><a href="#team">Команда</a></li>
+        <li><a href="#press">Пресс-кит</a></li>
+        <li><a href="#demo">Демо</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <div class="kicker">Инди-игра в разработке</div>
+      <h1>Студия «Искра»</h1>
+      <p>Тёмный город, фонарь, который гаснет, и клинок, помнящий твои руки. Три идеи, на которых держится всё.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#demo">Написать нам</a>
+        <a class="btn btn-ghost" href="#about">Об игре</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>Три идеи, на которых держится всё</h2>
+      <p class="sub">Мы делаем игру, где темнота — не декорация, а противник, а город запоминает каждый твой шаг.</p>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.5 3.2 4.5 5.9 4.5 8.5A4.5 4.5 0 0 1 12 16a4.5 4.5 0 0 1-4.5-4.5C7.5 8.9 9.5 6.2 12 3z"/><path d="M12 16v4"/><path d="M9.5 21h5"/></svg>
+          </div>
+          <h3>Свет как ресурс</h3>
+          <p>Фонарь горит, пока идёшь. Останавливаешься — темнота подбирается ближе, и монстры становятся дерзче.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>
+          </div>
+          <h3>Город, который помнит</h3>
+          <p>Каждая смерть оставляет след в городе: построенные укрытия, найденные реликвии и новые союзники останутся.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 4.5 5 5L8 21H3v-5L14.5 4.5z"/><path d="m12.5 6.5 5 5"/></svg>
+          </div>
+          <h3>Клинок, который учится</h3>
+          <p>Оружие запоминает ваш стиль боя и меняет свойства: рубящее, колющее или коварное — зависит от того, как играете.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="shots">
+    <div class="wrap">
+      <h2>Скриншоты</h2>
+      <p class="sub">Кадры из игры — позже здесь появятся настоящие изображения.</p>
+      <div class="shots">
+        <div class="shot"><b>Кадр: подземелье под фонарём</b></div>
+        <div class="shot"><b>Кадр: бой с боссом</b></div>
+        <div class="shot"><b>Кадр: лагерь у костра</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <h2>Команда</h2>
+      <p class="sub">Трое разработчиков и одна очень упрямая идея.</p>
+      <div class="team">
+        <div class="member reveal">
+          <div class="avatar" aria-hidden="true">А</div>
+          <h3>А</h3>
+          <div class="role">Геймдизайн и код</div>
+        </div>
+        <div class="member reveal">
+          <div class="avatar" aria-hidden="true">Б</div>
+          <h3>Б</h3>
+          <div class="role">Арт и окружение</div>
+        </div>
+        <div class="member reveal">
+          <div class="avatar" aria-hidden="true">В</div>
+          <h3>В</h3>
+          <div class="role">Нарратив и звук</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="press">
+    <div class="wrap">
+      <h2>Пресс-кит</h2>
+      <p class="sub">Материалы для СМИ и блогеров: описание игры, арты и логотипы.</p>
+      <div class="press">
+        <a class="btn btn-solid" href="https://fresco32.github.io/indie-studio-site/">Страница игры</a>
+        <a class="btn btn-ghost" href="#demo">Запросить материалы</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap">
+      <h2>Обсудить проект</h2>
+      <p class="sub">Расскажите о своей задаче — ответим в течение дня.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="https://t.me/ВАШ_НИК">Написать в Telegram</a>
+        <a class="btn btn-ghost" href="mailto:ВАША@ПОЧТА.RU">Написать на почту</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Студия «Искра» — инди-разработка игр</div>
+    <div>© 2026</div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    els.forEach(function(e){ e.classList.add('on'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); }
+    });
+  }, {threshold:.15});
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
+
+</body>
+</html>
