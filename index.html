@@ -127,28 +127,20 @@
     .js .reveal{opacity:1;transform:none;transition:none}
     .btn,.card{transition:none}
   }
-    .shots {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 20px;
+      .shots .shot {
+        display: block !important;
+        margin: 0 !important;
     }
-    .shot {
-        margin: 0;
-        background: #1a1a24;
-        border-radius: 12px;
-        overflow: hidden;
+    .shots .shot img {
+        width: 100% !important;
+        height: 220px !important;
+        object-fit: cover !important;
     }
-    .shot img {
-        width: 100%;
-        height: 220px;
-        object-fit: cover;
-        display: block;
-    }
-    .shot figcaption {
-        padding: 12px 16px;
-        font-size: 14px;
-        color: #e8c97a;
-        text-align: center;
+    .shots .shot figcaption {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        padding: 12px 16px !important;
     }
 </style>
 </head>
